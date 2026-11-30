@@ -3,19 +3,27 @@
   Author: Matthew Parker
   GU username: mparker13
   Course: BMIS 235 - HTML-4
-  Page: Home page, introduces head vs. body
+  Page: Home page: my problem, the tools that target it, and whether it worked
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="author" content="Matthew Parker">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Head vs. Body</title>
+<title>Business Law Exam Prep</title>
 
 <!-- this one line connects the page to the stylesheet -->
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
+<!-- ===== PROBLEM STATEMENT ===== written by me, without AI. It goes first, before anything else. ===== -->
+<section class="problem" aria-labelledby="problem-title">
+    <h2 id="problem-title">My problem</h2>
+    <p>In Business Law, I struggle on the exams with the conceptual and fill-in-the-blank questions.</p>
+    <p>I know this because my average score pre-curve on tests is a 71, and I got a 72 on a practice exam.</p>
+    <p>It will be fixed when I can get at least an 80% on the practice test.</p>
+</section>
 
 <!-- ===== MENU ===== same menu on every page ===== -->
 <nav>
@@ -25,44 +33,41 @@
     <a href="cheatsheet.html"><img src="img/cheatsheet.png" alt="Cheat Sheet"></a>
 </nav>
 
-<h1>Head vs. Body</h1>
-<p>Every web page has two parts. The <strong>head</strong> holds information <em>about</em> the page that visitors don't see on the page itself, like the title in the browser tab and the link to the stylesheet. The <strong>body</strong> holds everything visitors <em>do</em> see: headings, paragraphs, images, links, the menu, and the footer.</p>
+<h1>Business Law Exam Prep</h1>
+<p>Study tools aimed at the two kinds of exam questions I lose the most points on.</p>
 
-<div class="home-example">
-<pre><span class="hx-c">&lt;!DOCTYPE html&gt;</span>             <span class="hx-note">always the first line</span>
-&lt;html lang="en"&gt;
-<span class="hx-head">&lt;head&gt;</span>                      <span class="hx-note">information about the page (not shown on it)</span>
-<span class="hx-head">  &lt;meta charset="utf-8"&gt;</span>
-<span class="hx-head">  &lt;title&gt;My Page&lt;/title&gt;</span>    <span class="hx-note">shows in the browser tab</span>
-<span class="hx-head">  &lt;link rel="stylesheet" href="styles.css"&gt;</span>
-<span class="hx-head">&lt;/head&gt;</span>
-<span class="hx-body">&lt;body&gt;</span>                      <span class="hx-note">everything visitors see</span>
-<span class="hx-body">  &lt;nav&gt;...&lt;/nav&gt;</span>
-<span class="hx-body">  &lt;h1&gt;Welcome&lt;/h1&gt;</span>
-<span class="hx-body">  &lt;p&gt;A paragraph.&lt;/p&gt;</span>
-<span class="hx-body">  &lt;footer&gt;...&lt;/footer&gt;</span>
-<span class="hx-body">&lt;/body&gt;</span>
-&lt;/html&gt;</pre>
-</div>
-
-<p>I learn best by testing myself and finding out right away what I got wrong, not by rereading notes. So this site teaches head vs. body with three tools that all come loaded with the lesson:</p>
-
+<!-- ===== TOOLS ===== one card per tool, each linked ===== -->
 <div class="home-cards">
     <a class="home-card" href="quiz.html">
         <span class="home-card-title">Notes Quiz</span>
-        <span class="home-card-text">Fill-in-the-blank and "which term is it?" questions on head vs. body. Every answer shows the line from the lesson it came from.</span>
+        <span class="home-card-text">Being rebuilt around my Business Law material.</span>
     </a>
     <a class="home-card" href="flashcards.html">
         <span class="home-card-title">Flashcards</span>
-        <span class="home-card-text">Flip through the head and body terms, sort each one into "Got it" or "Still learning," and keep going until you know them all.</span>
+        <span class="home-card-text">Being rebuilt around my Business Law material.</span>
     </a>
     <a class="home-card" href="cheatsheet.html">
         <span class="home-card-title">Cheat Sheet</span>
-        <span class="home-card-text">The whole lesson on one printable page, with anything you missed in the quiz or flashcards flagged to review.</span>
+        <span class="home-card-text">Being rebuilt around my Business Law material.</span>
     </a>
 </div>
 
-<p>Studying for a different class? Every tool lets you swap in your own notes. They stay in your browser and aren't sent anywhere.</p>
+<!-- ===== DID IT WORK? ===== written by me, in my own words, after using the tools for real ===== -->
+<section class="did-it-work" aria-labelledby="dwi-title">
+    <h2 id="dwi-title">Did it work?</h2>
+
+    <h3>How I used the tools</h3>
+    <p class="todo">[Matt: write this after you've studied with the tools.]</p>
+
+    <h3>Was the problem fixed, and how I know</h3>
+    <p class="todo">[Matt: your score on the new practice test, compared to the 72 and the 80% goal.]</p>
+
+    <h3>Classmate test</h3>
+    <p class="todo">[Matt: your classmate's first name and the change you made from their feedback.]</p>
+
+    <h3>What I decided vs. what AI built</h3>
+    <p class="todo">[Matt: what you chose (the problem, the tools and why) versus what Claude built.]</p>
+</section>
 
 <footer>Built by Matthew Parker &middot; BMIS 235 &middot; Study tools built with Claude (AI)</footer>
 

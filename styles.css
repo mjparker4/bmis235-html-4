@@ -83,24 +83,41 @@ footer {
 }
 .home-start { text-align: center; }
 
-/* the head vs. body example on the home page */
-.home-example { max-width: 760px; margin: 10px auto 24px auto; }
-.home-example pre {
-    background-color: #1e2a35;
-    color: #f2f2f2;
-    border-radius: 10px;
-    padding: 18px 20px;
-    font-family: Menlo, Consolas, "Courier New", monospace;
-    font-size: 14px;
-    line-height: 1.6;
-    overflow-x: auto;
-    margin: 0;
+/* problem statement: the very first thing on the home page */
+.problem {
+    background-color: #0077B6;
+    color: #ffffff;
+    padding: 18px 24px 14px 24px;
+    border-bottom: 5px solid #F4A261;
 }
-.hx-head { color: #8cc8f0; }
-.hx-body { color: #F4A261; }
-.hx-c { color: #9fb3c4; }
-.hx-note { color: #9fb3c4; font-style: italic; }
-.hx-note::before { content: "\2190  "; }
+.problem h2 {
+    margin: 0 0 8px 0;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #F4A261;
+}
+.problem p {
+    max-width: 900px;
+    margin: 6px 0;
+    font-size: 18px;
+    line-height: 1.5;
+    color: #ffffff;
+}
+
+/* "Did it work?" section at the bottom of the home page */
+.did-it-work {
+    max-width: 900px;
+    margin: 40px auto 20px auto;
+    background-color: #ffffff;
+    border: 2px solid #0077B6;
+    border-radius: 12px;
+    padding: 6px 24px 18px 24px;
+}
+.did-it-work h2 { color: #0077B6; font-size: 26px; }
+.did-it-work h3 { color: #b5651d; font-size: 17px; margin: 18px 0 6px 0; }
+.did-it-work p { max-width: none; margin: 6px 0; font-size: 16px; line-height: 1.55; }
+.did-it-work .todo { color: #a4161a; font-style: italic; }
 .home-button {
     display: inline-block;
     background-color: #0077B6;
