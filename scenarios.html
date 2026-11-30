@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<!--
+  Author: Matthew Parker
+  GU username: mparker13
+  Course: BMIS 235 - HTML-4
+  Page: Scenario Practice, short business situations for the conceptual questions on the Business Law final
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Matthew Parker">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scenario Practice</title>
+
+<!-- this one line connects the page to the stylesheet -->
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===== MENU ===== same menu on every page ===== -->
+<nav>
+    <a href="index.html"><img src="img/home.png" alt="Home"></a>
+    <a href="flashcards.html"><img src="img/flashcards.png" alt="Flashcards"></a>
+    <a href="quiz.html"><img src="img/quiz.png" alt="Fill-in-the-Blank"></a>
+    <a href="scenarios.html"><img src="img/scenarios.png" alt="Scenario Practice"></a>
+    <a href="cheatsheet.html"><img src="img/cheatsheet.png" alt="Cheat Sheet"></a>
+</nav>
+
+<h1>Scenario Practice</h1>
+<p>Conceptual questions give you a situation and ask what rule applies. Each one here is a short business situation from the final's material (Modules 19&ndash;23). Pick an answer, and you'll see the rule from the slides that decides it.</p>
+
+<div class="nq">
+
+  <!-- ===== PICK WHAT TO PRACTICE ===== -->
+  <section class="nq-panel" id="sc-setup">
+    <h2>What do you want to practice?</h2>
+    <div class="nq-row">
+      <label for="sc-module">Module:</label>
+      <select id="sc-module"></select>
+      <button type="button" class="nq-btn" id="sc-start">Start</button>
+    </div>
+    <p class="nq-small" id="sc-count"></p>
+  </section>
+
+  <!-- ===== ONE SCENARIO AT A TIME ===== -->
+  <section class="nq-panel" id="sc-quiz" hidden>
+    <div class="nq-top">
+      <span id="sc-progress"></span>
+      <span id="sc-score"></span>
+    </div>
+    <div class="nq-bar"><div class="nq-bar-fill" id="sc-bar"></div></div>
+    <div class="nq-kind" id="sc-module-tag"></div>
+    <p class="nq-quote sc-situation" id="sc-situation"></p>
+    <p class="nq-prompt" id="sc-question"></p>
+    <div class="nq-options" id="sc-options"></div>
+    <div class="nq-feedback" id="sc-feedback" aria-live="polite"></div>
+    <div class="nq-row">
+      <button type="button" class="nq-btn" id="sc-next" hidden>Next scenario</button>
+      <button type="button" class="nq-btn nq-btn-light" id="sc-quit">Pick a different module</button>
+    </div>
+  </section>
+
+  <!-- ===== RESULTS ===== -->
+  <section class="nq-panel" id="sc-results" hidden>
+    <h2 id="sc-final"></h2>
+    <div id="sc-missed"></div>
+    <div class="nq-row">
+      <button type="button" class="nq-btn" id="sc-retry">Retry the ones I missed</button>
+      <button type="button" class="nq-btn nq-btn-light" id="sc-again">Start over</button>
+      <a class="nq-btn nq-btn-light" href="cheatsheet.html">Review on the Cheat Sheet</a>
+    </div>
+  </section>
+
+</div>
+
+<footer>Built by Matthew Parker &middot; BMIS 235 &middot; Study tools built with Claude (AI)</footer>
+
+<script src="notes.js"></script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  var ALL = Notes.SCENARIOS;
+  var deck = [], at = 0, right = 0, missed = [], answered = false;
+
+  // ---------- module picker ----------
+  var modules = [];
+  ALL.forEach(function (s) { if (modules.indexOf(s.module) === -1) modules.push(s.module); });
+  var pick = $("sc-module");
+  pick.appendChild(new Option("All modules (" + ALL.length + " scenarios)", "all"));
+  modules.forEach(function (m) {
+    var n = ALL.filter(function (s) { return s.module === m; }).length;
+    pick.appendChild(new Option(m + " (" + n + ")", m));
+  });
+  function chosen() { return pick.value === "all" ? ALL : ALL.filter(function (s) { return s.module === pick.value; }); }
+
+  function show(id) { ["sc-setup", "sc-quiz", "sc-results"].forEach(function (x) { $(x).hidden = x !== id; }); }
+
+  function start(list) {
+    deck = shuffle(list); at = 0; right = 0; missed = [];
+    show("sc-quiz");
+    render();
+    $("sc-quiz").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // ---------- one scenario ----------
+  function render() {
+    var s = deck[at];
+    answered = false;
+    $("sc-progress").textContent = "Scenario " + (at + 1) + " of " + deck.length;
+    $("sc-score").textContent = "Score: " + right;
+    $("sc-bar").style.width = (at / deck.length * 100) + "%";
+    $("sc-module-tag").textContent = s.module;
+    $("sc-situation").textContent = s.situation;
+    $("sc-question").textContent = s.question;
+    var box = $("sc-options");
+    box.innerHTML = "";
+    // the first choice in the lesson is the right one; show them in a random order
+    shuffle(s.choices.map(function (c, i) { return { text: c, right: i === 0 }; })).forEach(function (c, i) {
+      var b = el("button", "nq-option");
+      b.type = "button";
+      b.appendChild(el("span", "nq-letter", String.fromCharCode(65 + i)));
+      b.appendChild(el("span", "", c.text));
+      b.dataset.right = c.right ? "1" : "";
+      b.addEventListener("click", function () { answer(b); });
+      box.appendChild(b);
+    });
+    $("sc-feedback").innerHTML = ""; $("sc-feedback").className = "nq-feedback";
+    $("sc-next").hidden = true;
+  }
+
+  function answer(btn) {
+    if (answered) return;
+    answered = true;
+    var s = deck[at];
+    var ok = btn.dataset.right === "1";
+    Array.prototype.forEach.call(document.querySelectorAll("#sc-options .nq-option"), function (b) {
+      b.disabled = true;
+      if (b.dataset.right === "1") b.classList.add("is-right");
+    });
+    if (!ok) btn.classList.add("is-wrong");
+    if (ok) right++; else missed.push(s);
+    // flags it on the Cheat Sheet, or clears the flag once it's right
+    if (ok) Notes.clearMissed("scenario: " + s.situation); else Notes.markMissed("scenario: " + s.situation);
+    $("sc-score").textContent = "Score: " + right;
+
+    var fb = $("sc-feedback");
+    fb.className = "nq-feedback " + (ok ? "is-good" : "is-bad");
+    fb.innerHTML = "";
+    fb.appendChild(el("p", "nq-verdict", ok ? "✔ Right!" : "✖ Not quite. The answer is: " + s.choices[0]));
+    var rule = el("p", "nq-source");
+    rule.appendChild(el("span", "nq-source-label", "The rule: "));
+    rule.appendChild(document.createTextNode(s.why));
+    fb.appendChild(rule);
+    $("sc-next").hidden = false;
+    $("sc-next").textContent = at === deck.length - 1 ? "See my score" : "Next scenario";
+    $("sc-next").focus({ preventScroll: true });
+  }
+
+  function next() { if (at < deck.length - 1) { at++; render(); } else results(); }
+
+  function results() {
+    show("sc-results");
+    var pct = Math.round(right / deck.length * 100);
+    $("sc-final").textContent = "You got " + right + " of " + deck.length + " (" + pct + "%)";
+    var box = $("sc-missed");
+    box.innerHTML = "";
+    if (!missed.length) {
+      box.appendChild(el("p", "", "Perfect score. Try another module, or start over. The scenarios and answers get mixed up each time."));
+      $("sc-retry").hidden = true;
+      return;
+    }
+    $("sc-retry").hidden = false;
+    box.appendChild(el("p", "nq-small", "The rules behind the ones you missed:"));
+    var ul = el("ul", "nq-missed-list");
+    missed.forEach(function (s) {
+      var li = el("li");
+      li.appendChild(el("strong", "", s.question + " "));
+      li.appendChild(document.createTextNode(s.why));
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+  }
+
+  // ---------- buttons and keys ----------
+  function updateCount() { $("sc-count").textContent = chosen().length + " scenarios, in a random order."; }
+  pick.addEventListener("change", updateCount);
+  $("sc-start").addEventListener("click", function () { start(chosen()); });
+  $("sc-next").addEventListener("click", next);
+  $("sc-quit").addEventListener("click", function () { show("sc-setup"); });
+  $("sc-again").addEventListener("click", function () { start(chosen()); });
+  $("sc-retry").addEventListener("click", function () { start(missed); });
+  document.addEventListener("keydown", function (e) {
+    if ($("sc-quiz").hidden || answered || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+    var i = "1234".indexOf(e.key);
+    if (i === -1) i = "abcd".indexOf(e.key.toLowerCase());
+    var opts = document.querySelectorAll("#sc-options .nq-option");
+    if (i !== -1 && opts[i]) opts[i].click();
+  });
+  updateCount();
+})();
+</script>
+
+</body>
+</html>
