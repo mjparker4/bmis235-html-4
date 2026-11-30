@@ -24,10 +24,14 @@ All four tools cover the material for the Business Law final, Modules 19–23: p
 |---|---|---|
 | Flashcards | The terms and definitions both question types depend on | Flashcards to help learn the material |
 | Fill-in-the-Blank | The fill-in-the-blank questions. Pick from four choices, or type the answer like on the exam. | Fill in the blank to study |
-| Scenario Practice | The conceptual questions: short business situations where you pick what happens and see the rule that decides it | Scenario practice to study |
+| Scenario Practice | The conceptual questions: 31 exam-style fact patterns where you pick what happens and see the rule that decides it | Scenario practice to study |
 | Cheat Sheet | Review: the whole final on one printable page, with everything I missed in the other tools flagged | |
 
 The tools don't use AI when you use them. The questions and cards come from a lesson file (`notes.js`) and are run by JavaScript in the browser.
+
+## Changes from classmate testing
+
+James tested the site and said the scenario questions were kind of basic and should be more complex. So all of them were rewritten as exam-style fact patterns. They have more facts than you need, so you have to pick out the ones that matter. Some cover several events at once, like matching three events to three types of dissolution. Some need a calculation, like distributing a partnership's assets, book value, or preemptive rights. And the wrong answers sound right, often a real rule applied to the wrong situation.
 
 ## How the content was checked for accuracy
 
