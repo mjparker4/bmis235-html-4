@@ -3,14 +3,14 @@
   Author: Matthew Parker
   GU username: mparker13
   Course: BMIS 235 - HTML-4
-  Page: Notes Quiz, turns uploaded or pasted notes into a quiz (no AI, runs in the browser)
+  Page: Fill-in-the-Blank practice for the Business Law final (no AI, runs in the browser)
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="author" content="Matthew Parker">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Notes Quiz</title>
+<title>Fill-in-the-Blank</title>
 
 <!-- this one line connects the page to the stylesheet -->
 <link rel="stylesheet" href="styles.css">
@@ -20,13 +20,14 @@
 <!-- ===== MENU ===== same menu on every page ===== -->
 <nav>
     <a href="index.html"><img src="img/home.png" alt="Home"></a>
-    <a href="quiz.html"><img src="img/quiz.png" alt="Notes Quiz"></a>
     <a href="flashcards.html"><img src="img/flashcards.png" alt="Flashcards"></a>
+    <a href="quiz.html"><img src="img/quiz.png" alt="Fill-in-the-Blank"></a>
+    <a href="scenarios.html"><img src="img/scenarios.png" alt="Scenario Practice"></a>
     <a href="cheatsheet.html"><img src="img/cheatsheet.png" alt="Cheat Sheet"></a>
 </nav>
 
-<h1>Notes Quiz</h1>
-<p>This quiz comes loaded with the Head vs. Body lesson, so you can start right away. You can also upload or paste your own notes from any class. Everything happens in your browser: your notes aren't sent anywhere, and no AI writes the questions.</p>
+<h1>Fill-in-the-Blank</h1>
+<p>Fill-in-the-blank questions on the Business Law final material (Modules 19&ndash;23), plus "which term is it?" questions. Pick from four choices, or type the answer in yourself, like on the exam. Every answer shows the line from the lesson it came from.</p>
 
 <div class="nq">
 
@@ -36,20 +37,24 @@
     <div class="nq-upload">
       <label class="nq-btn" for="nq-file">Upload notes</label>
       <input type="file" id="nq-file" accept=".txt,.md,.html,.htm,.css,.csv,text/plain,text/markdown,text/html" multiple>
-      <button type="button" class="nq-btn nq-btn-light" id="nq-sample">Load the Head vs. Body lesson</button>
+      <button type="button" class="nq-btn nq-btn-light" id="nq-sample">Load the Business Law final lesson</button>
       <button type="button" class="nq-btn nq-btn-light" id="nq-clear">Clear</button>
     </div>
     <p class="nq-small">Upload .txt, .md, or .html files, or drag them onto the box. For Word, Google Docs, or PDF notes, copy the text and paste it in.</p>
     <textarea id="nq-notes" rows="12" spellcheck="false" placeholder="Paste your notes here, or upload a file.
 
 Notes like these make the best questions:
-Body: the part of a page that holds everything visitors see
-The text in the <title> shows up in the browser tab.
-The stylesheet link belongs in the head."></textarea>
+Quorum: the number of shareholders needed to conduct a valid meeting
+A limited partnership is formed by filing a Certificate of Limited Partnership."></textarea>
     <div class="nq-file-msg" id="nq-file-msg" aria-live="polite"></div>
 
     <h2>2 &middot; Make the quiz</h2>
     <div class="nq-row">
+      <label for="nq-mode">Answer style:</label>
+      <select id="nq-mode">
+        <option value="choice">Multiple choice</option>
+        <option value="type">Type it in (like the exam)</option>
+      </select>
       <label for="nq-count">Questions:</label>
       <select id="nq-count">
         <option value="5">5</option>
@@ -65,8 +70,8 @@ The stylesheet link belongs in the head."></textarea>
       <summary>How to write notes that make good questions</summary>
       <ul>
         <li><strong>Definitions on their own line</strong> work best: <code>Term: what it means</code> or <code>Term - what it means</code>. Each one becomes a "which term is this?" or "which one describes this term?" question.</li>
-        <li>Sentences like <code>A stylesheet is ...</code> or <code>../ means ...</code> count as definitions too.</li>
-        <li>Want to pick the blank and the wrong answers yourself? Write them like <code>The &lt;title&gt; belongs in the {{head|body|footer|nav}}.</code> The first one is the right answer. That's how the Head vs. Body lesson is written, so every question has exactly one right answer.</li>
+        <li>Sentences like <code>A proxy is ...</code> or <code>Ultra vires means ...</code> count as definitions too.</li>
+        <li>Want to pick the blank and the wrong answers yourself? Write them like <code>Directors hire and supervise the {{officers|shareholders|promoters|incorporators}}.</code> The first one is the right answer. That's how the Business Law lesson is written, so every question has exactly one right answer.</li>
         <li><strong>Full sentences</strong> become fill-in-the-blank questions. A term you defined somewhere else in your notes, or a number, is usually what gets blanked out.</li>
         <li>Headings (<code># Chapter 4</code>) and bullet points are fine. Very short fragments get skipped.</li>
         <li>You need at least 4 definitions or a handful of full sentences for multiple choice to work well.</li>
@@ -225,6 +230,7 @@ The stylesheet link belongs in the head."></textarea>
         qs.push({
           kind: "Which term is it?",
           key: d.term,
+          accept: termForms(d.term),
           prompt: "Which term matches this description from your notes?",
           quote: cap(trimDef(d.def)),
           answer: d.term,
@@ -256,7 +262,7 @@ The stylesheet link belongs in the head."></textarea>
     var handWritten = {};
     (notes.blanks || []).forEach(function (b) {
       handWritten[b.sentence] = true;
-      qs.push({ kind: "Fill in the blank", key: b.sentence, prompt: "Fill in the blank:", quote: b.quote, answer: b.answer, options: [b.answer].concat(b.wrong), source: b.sentence });
+      qs.push({ kind: "Fill in the blank", key: b.sentence, prompt: "Fill in the blank:", quote: b.quote, answer: b.answer, accept: b.accept, options: [b.answer].concat(b.wrong), source: b.sentence });
     });
     notes.sentences.forEach(function (s) {
       if (handWritten[s]) return;
@@ -303,6 +309,13 @@ The stylesheet link belongs in the head."></textarea>
     qs.forEach(function (q) { if (q.options) q.options = shuffle(dedupeOptions(q.options)); });
     return qs.filter(function (q) { return q.typed || q.options.length >= 2; });
   }
+  // "Limited liability company (LLC)" can be typed as the whole thing, "limited liability company", or "LLC"
+  function termForms(t) {
+    var forms = [t];
+    var m = t.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+    if (m) { forms.push(m[1]); forms.push(m[2]); }
+    return forms;
+  }
   function dedupeOptions(opts) {
     var seen = {};
     return opts.filter(function (o) { var k = norm(o); if (seen[k]) return false; seen[k] = true; return true; });
@@ -341,13 +354,19 @@ The stylesheet link belongs in the head."></textarea>
     }
     var opts = $("nq-options");
     opts.innerHTML = "";
-    if (q.typed) {
+    // "Type it in" mode: type the answer, except for "What does it mean?" questions, where the answer is a whole definition
+    var typeIt = q.typed || ($("nq-mode").value === "type" && q.kind !== "What does it mean?");
+    if (typeIt) {
       var input = el("input", "nq-input");
       input.type = "text"; input.setAttribute("aria-label", "Your answer"); input.setAttribute("autocomplete", "off"); input.setAttribute("spellcheck", "false");
       var go = el("button", "nq-btn", "Check");
       go.type = "button";
       go.addEventListener("click", function () { answerTyped(input.value); });
-      input.addEventListener("keydown", function (e) { if (e.key === "Enter") { if (answered) next(); else answerTyped(input.value); } });
+      input.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter") return;
+        e.preventDefault();  // stops this Enter from also pressing the Next button that gets focus after checking
+        if (answered) next(); else answerTyped(input.value);
+      });
       opts.appendChild(input); opts.appendChild(go);
       input.focus({ preventScroll: true });
     } else {
@@ -364,7 +383,7 @@ The stylesheet link belongs in the head."></textarea>
     $("nq-next").hidden = true;
   }
 
-  function finishAnswer(ok, q) {
+  function finishAnswer(ok, q, typedValue) {
     answered = true;
     if (ok) right++; else missed.push(q);
     if (q.key) { if (ok) Notes.clearMissed(q.key); else Notes.markMissed(q.key); }  // flags it on the Cheat Sheet
@@ -373,8 +392,9 @@ The stylesheet link belongs in the head."></textarea>
     fb.className = "nq-feedback " + (ok ? "is-good" : "is-bad");
     fb.innerHTML = "";
     fb.appendChild(el("p", "nq-verdict", ok ? "✔ Right!" : "✖ Not quite. The answer is: " + q.answer));
+    if (!ok && typedValue) fb.appendChild(el("p", "nq-source", "You wrote: " + typedValue));
     var src = el("p", "nq-source");
-    src.appendChild(el("span", "nq-source-label", "From your notes: "));
+    src.appendChild(el("span", "nq-source-label", "From the lesson: "));
     src.appendChild(document.createTextNode(q.source));
     fb.appendChild(src);
     $("nq-next").hidden = false;
@@ -394,12 +414,17 @@ The stylesheet link belongs in the head."></textarea>
     finishAnswer(ok, q);
   }
 
+  // typed answers: ignore capitals, punctuation, hyphens, a leading "a/an/the", and plural "s" endings
+  function loose(s) {
+    return norm(s).replace(/[<>\/$,.'"()-]/g, " ").replace(/^(a|an|the)\s+/, "").replace(/\s+/g, " ").trim()
+      .split(" ").map(function (w) { return w.replace(/[es]+$/, ""); }).join(" ");  // "losses" and "loss" both become "lo"
+  }
   function answerTyped(value) {
     if (answered || !value.trim()) return;
     var q = quiz[at];
-    var a = norm(value), b = norm(q.answer);
-    var ok = a === b || a.replace(/[<>\/]/g, "") === b.replace(/[<>\/]/g, "") && a.replace(/[<>\/]/g, "").length > 0;
-    finishAnswer(ok, q);
+    var typed = loose(value);
+    var ok = typed.length > 0 && (q.accept || [q.answer]).some(function (x) { return loose(x) === typed; });
+    finishAnswer(ok, q, value);
   }
 
   function next() {
@@ -431,7 +456,7 @@ The stylesheet link belongs in the head."></textarea>
     var text = $("nq-notes").value;
     var report = $("nq-report");
     report.className = "nq-report";
-    if (!text.trim()) { report.textContent = "Add some notes first: paste them in, upload a file, or load the Head vs. Body lesson."; report.classList.add("is-bad"); return; }
+    if (!text.trim()) { report.textContent = "Add some notes first: paste them in, upload a file, or load the Business Law final lesson."; report.classList.add("is-bad"); return; }
     Notes.save(text);
     lastNotes = text;
     var notes = parseNotes(text);
@@ -475,7 +500,7 @@ The stylesheet link belongs in the head."></textarea>
   ta.addEventListener("drop", function (e) { if (e.dataTransfer && e.dataTransfer.files.length) { e.preventDefault(); ta.classList.remove("is-drop"); readFiles(e.dataTransfer.files); } });
   ta.addEventListener("input", function () { Notes.save(ta.value); });
 
-  $("nq-sample").addEventListener("click", function () { ta.value = SAMPLE; Notes.save(SAMPLE); $("nq-file-msg").textContent = "Loaded the Head vs. Body lesson. Add your own notes below it, or clear it and use only yours."; });
+  $("nq-sample").addEventListener("click", function () { ta.value = SAMPLE; Notes.save(SAMPLE); $("nq-file-msg").textContent = "Loaded the Business Law final lesson (Modules 19-23). Add your own notes below it, or clear it and use only yours."; });
   $("nq-clear").addEventListener("click", function () { ta.value = ""; Notes.save(""); $("nq-report").textContent = ""; $("nq-file-msg").textContent = ""; ta.focus(); });
   $("nq-make").addEventListener("click", makeQuiz);
   $("nq-next").addEventListener("click", next);
@@ -498,7 +523,7 @@ The stylesheet link belongs in the head."></textarea>
   var saved = Notes.saved();
   if (saved) ta.value = saved;
 
-  window.nqParse = parseNotes; window.nqBuild = buildQuestions; // handy for testing in the browser console
+  window.nqParse = parseNotes; window.nqBuild = buildQuestions; window.nqLoose = loose; // handy for testing in the browser console
 })();
 </script>
 
