@@ -20,13 +20,14 @@
 <!-- ===== MENU ===== same menu on every page ===== -->
 <nav>
     <a href="index.html"><img src="img/home.png" alt="Home"></a>
-    <a href="quiz.html"><img src="img/quiz.png" alt="Notes Quiz"></a>
     <a href="flashcards.html"><img src="img/flashcards.png" alt="Flashcards"></a>
+    <a href="quiz.html"><img src="img/quiz.png" alt="Fill-in-the-Blank"></a>
+    <a href="scenarios.html"><img src="img/scenarios.png" alt="Scenario Practice"></a>
     <a href="cheatsheet.html"><img src="img/cheatsheet.png" alt="Cheat Sheet"></a>
 </nav>
 
 <h1>Cheat Sheet</h1>
-<p class="cs-intro">The Head vs. Body lesson (or your own notes) on one page: every term and key fact, sorted by the headings in your notes. Anything you missed in the <a href="quiz.html">Notes Quiz</a> or marked "Still learning" in the <a href="flashcards.html">Flashcards</a> gets flagged so you know what to review.</p>
+<p class="cs-intro">The Business Law final (Modules 19&ndash;23), or your own notes, on one page: every term and key fact, sorted by the headings in your notes. Anything you missed in <a href="quiz.html">Fill-in-the-Blank</a> or <a href="scenarios.html">Scenario Practice</a>, or marked "Still learning" in the <a href="flashcards.html">Flashcards</a>, gets flagged so you know what to review.</p>
 
 <div class="cs">
 
@@ -36,10 +37,10 @@
     <div class="nq-upload">
       <label class="nq-btn" for="cs-file">Upload notes</label>
       <input type="file" id="cs-file" accept=".txt,.md,.html,.htm,.css,.csv,text/plain,text/markdown,text/html" multiple>
-      <button type="button" class="nq-btn nq-btn-light" id="cs-sample">Load the Head vs. Body lesson</button>
+      <button type="button" class="nq-btn nq-btn-light" id="cs-sample">Load the Business Law final lesson</button>
       <button type="button" class="nq-btn nq-btn-light" id="cs-clear">Clear</button>
     </div>
-    <p class="nq-small">Use headings like <code># Chapter 4</code> to split the cheat sheet into sections. Definitions go one per line, like <code>&lt;nav&gt;: the tag that holds the menu</code>. For Word, Google Docs, or PDF notes, copy the text and paste it in.</p>
+    <p class="nq-small">Use headings like <code># Chapter 4</code> to split the cheat sheet into sections. Definitions go one per line, like <code>Quorum: the number of shareholders needed to conduct a valid meeting</code>. For Word, Google Docs, or PDF notes, copy the text and paste it in.</p>
     <textarea id="cs-notes" rows="10" spellcheck="false" placeholder="Paste your notes here, or upload a file. The cheat sheet updates as you type."></textarea>
     <div class="nq-file-msg" id="cs-file-msg" aria-live="polite"></div>
   </details>
@@ -60,8 +61,8 @@
 
   <div class="cs-empty nq-panel" id="cs-empty" hidden>
     <h2>No notes yet</h2>
-    <p>Add notes above, or on the <a href="quiz.html">Notes Quiz</a> or <a href="flashcards.html">Flashcards</a> page, and your cheat sheet shows up here.</p>
-    <button type="button" class="nq-btn" id="cs-sample2">Load the Head vs. Body lesson</button>
+    <p>Add notes above, or on the <a href="quiz.html">Fill-in-the-Blank</a> or <a href="flashcards.html">Flashcards</a> page, and your cheat sheet shows up here.</p>
+    <button type="button" class="nq-btn" id="cs-sample2">Load the Business Law final lesson</button>
   </div>
 
   <div class="cs-footer-row" id="cs-footer-row" hidden>
@@ -144,9 +145,31 @@
       sheet.appendChild(box);
     });
 
+    // scenarios missed in Scenario Practice, with the rule that decides each one
+    var missedScenarios = (Notes.SCENARIOS || []).filter(function (sc) {
+      return isMissed("scenario: " + sc.situation) && matches(sc.situation + " " + sc.why);
+    });
+    flagged += (Notes.SCENARIOS || []).filter(function (sc) { return isMissed("scenario: " + sc.situation); }).length;
+    if (missedScenarios.length) {
+      shown += missedScenarios.length;
+      var sbox = el("section", "cs-section");
+      sbox.appendChild(el("h2", "", "Scenarios to review"));
+      var sul = el("ul", "cs-facts");
+      missedScenarios.forEach(function (sc) {
+        var li = el("li", "is-missed");
+        li.appendChild(el("strong", "", sc.module + ": "));
+        li.appendChild(document.createTextNode(sc.situation + " "));
+        li.appendChild(el("em", "", sc.why));
+        li.appendChild(el("span", "cs-flag", "Review"));
+        sul.appendChild(li);
+      });
+      sbox.appendChild(sul);
+      sheet.appendChild(sbox);
+    }
+
     var parts = [totalTerms + " term" + (totalTerms === 1 ? "" : "s"), totalFacts + " key fact" + (totalFacts === 1 ? "" : "s")];
     var summary = parts.join(" and ") + " from your notes";
-    summary += flagged ? ". " + flagged + " flagged to review." : ". Nothing flagged yet: take the quiz or go through the flashcards and your misses show up here.";
+    summary += flagged ? ". " + flagged + " flagged to review." : ". Nothing flagged yet: use the flashcards, Fill-in-the-Blank, or Scenario Practice and your misses show up here.";
     if ((query || onlyMissed) && !shown) summary += " Nothing matches right now.";
     $("cs-summary").textContent = summary;
     $("cs-only-missed").disabled = !flagged;
@@ -174,7 +197,7 @@
   function useSample() {
     ta.value = Notes.SAMPLE; Notes.save(ta.value); build();
     $("cs-file-msg").className = "nq-file-msg";
-    $("cs-file-msg").textContent = "Loaded the Head vs. Body lesson. Add your own notes below it, or clear it and use only yours.";
+    $("cs-file-msg").textContent = "Loaded the Business Law final lesson (Modules 19-23). Add your own notes below it, or clear it and use only yours.";
   }
 
   $("cs-file").addEventListener("change", function () { upload(this.files); this.value = ""; });
