@@ -1,4 +1,4 @@
-# Head vs. Body
+# Business Law Exam Prep
 
 **Name:** Matthew Parker
 
@@ -8,44 +8,46 @@
 
 **Repo:** https://github.com/mjparker4/bmis235-html-4
 
-## My path
+## The problem
 
-Path 2 · Full build.
+My problem statement is at the top of the home page, written by me without AI:
 
-I went with Path 2 because I wanted to try building something with an AI that's connected straight to my GitHub repo, where it does the coding and commits and I make the calls. Building a tool that teaches a concept also seemed like a better test of whether I understand it than adding more sections to a site I'd already built.
+> In Business Law, I struggle on the exams with the conceptual and fill-in-the-blank questions.
+> I know this because my average score pre-curve on tests is a 71, and I got a 72 on a practice exam.
+> It will be fixed when I can get at least an 80% on the practice test.
 
-## By hand vs. by AI
+## The tools
 
-**What I made:** my HTML-3 site, which this repo started from. That includes the Home menu button I made in Excel and my brand in `styles.css`: ocean blue `#0077B6`, sunset orange `#F4A261`, and Verdana. I kept the brand for this site.
+All four tools cover the material for the Business Law final, Modules 19–23: partnerships; limited partnerships, LLCs, and LLPs; corporate formation; stock and shareholder rights; and corporate management.
 
-For HTML-4 I made the decisions and the AI did the building. I told it I learn best by testing myself, and decided to turn the site into a learning tool instead of keeping my Hawaii food pages. I asked for a quiz, flashcards, and a cheat sheet that all work from the same notes, run without AI, and can take my own notes from any class. The AI tried a file-path trainer and a CSS selector game along the way, and I cut both. When I asked it to make the site match the rubric, it picked head vs. body as the concept and built that lesson into all three tools.
+| Tool | What it targets | My reason for it (written before it was built) |
+|---|---|---|
+| Flashcards | The terms and definitions both question types depend on | Flashcards to help learn the material |
+| Fill-in-the-Blank | The fill-in-the-blank questions. Pick from four choices, or type the answer like on the exam. | Fill in the blank to study |
+| Scenario Practice | The conceptual questions: short business situations where you pick what happens and see the rule that decides it | Scenario practice to study |
+| Cheat Sheet | Review: the whole final on one printable page, with everything I missed in the other tools flagged | |
 
-**What AI made, and which tool:** Claude (Claude Code, connected to this repo) wrote and committed all of the HTML-4 code:
-- Took out the HTML-3 food pages, their menu images, and the flip cards
-- `index.html`: the home page, which explains head vs. body with an annotated example page
-- `quiz.html`: the Notes Quiz
-- `flashcards.html`: the Flashcards
-- `cheatsheet.html`: the Cheat Sheet, which lays out the lesson on one printable page and flags anything I missed in the quiz or flashcards
-- `notes.js`: shared by all three tools. It holds the Head vs. Body lesson, reads uploaded notes, finds the definitions and sentences, and remembers what I missed.
-- The Notes Quiz, Flashcards, and Cheat Sheet menu buttons, made to match my Home button
-- The new parts of `styles.css`
-- A first draft of this README
+The tools don't use AI when you use them. The questions and cards come from a lesson file (`notes.js`) and are run by JavaScript in the browser.
 
-None of the tools use AI when you use them. The questions and cards are made by JavaScript in the browser, and your notes never leave your computer.
+## How the content was checked for accuracy
 
-**How I checked it works and teaches correctly:**
-- **Accuracy:** Claude checked every fact in the Head vs. Body lesson. The first version picked wrong answers automatically, and a review of every question it could make found real problems. Some questions had two right answers, like plain `<link>` and the full `<link rel="stylesheet">` both being offered for "____ belongs in the head." Another blanked "head" inside the word "heading." So every fill-in-the-blank in the lesson now has its right answer and three wrong answers written by hand, and each wrong answer was checked to make sure it's actually wrong.
-- **Everything works:** Claude tested all four pages in Chrome. Every page loads, every image shows up, every link on every page goes to a real page, and every page has the author meta tag and footer. It played the full quiz, the flashcards (mouse and keyboard), and the cheat sheet (search, the review filter, and printing). It also checked that misses in the quiz and flashcards get flagged on the cheat sheet, that uploading notes and using your own notes still works, and that everything fits a phone screen.
-- I tried all three tools myself on the live site: the Notes Quiz, the Flashcards, and the Cheat Sheet.
+Every term, fill-in-the-blank, and scenario comes from my class slides for Modules 19–23. Where the slides only list a term, like de jure and de facto corporations, corporation by estoppel, cumulative preferred stock, derivative suits, and mergers vs. consolidations, the definition comes from the textbook (Anderson's Business Law). Each fill-in-the-blank has one right answer and three wrong ones, written by hand and checked one by one so only one answer is right.
 
-Every change was committed with a message that describes it.
+That check caught real mistakes:
+- "Obedience" was offered as a wrong answer for the duties partners owe each other. The textbook lists obedience as a partner duty, so it was replaced.
+- "Consolidation" was offered as a wrong answer for how a corporation can end. In a consolidation, the old corporations stop existing, so it was arguably right and was replaced.
+- "Corporation by charter" sounded too real to be a fair wrong answer, and one wrong answer was a joke. Both were replaced.
 
-## My learning tool
+Testing also found two bugs, which were fixed. In type-it-in mode, pressing Enter skipped past the feedback, and typed answers like "profit and loss" weren't accepted for "profits and losses."
 
-**Concept it teaches:** Head vs. body. The head holds information about the page that visitors don't see on it, like the `<title>`, `<meta>` tags, and the stylesheet `<link>`. The body holds everything visitors see, like headings, paragraphs, images, the `<nav>` menu, and the `<footer>`. The lesson also covers `<!DOCTYPE html>`, the order of the two parts, and common mistakes, like putting the `<title>` in the body.
+Module 24 (Catholic Intellectual Tradition) isn't covered, because its slides are almost all pictures, with not enough text to build questions from.
 
-**Why it's built for how I learn:** I learn by testing myself and finding out right away what I got wrong, not by rereading notes. So the lesson is all practice. The Notes Quiz gives me fill-in-the-blanks and "which term is it?" questions, and after every answer it shows the exact line from the lesson it came from, so I see what I missed while it's fresh. The Flashcards keep bringing back the cards I'm still learning until I know them all. The Cheat Sheet puts the whole lesson on one page with everything I missed flagged, so I know exactly what to review. I can also load my own notes from any class into all three.
+## Did it work?
 
-**Classmate tester:** James
+This is on the home page, in my own words: how I used the tools, my new practice test score compared to my 72 and the 80% goal, my classmate tester and the change I made, and what I decided versus what AI built.
 
-**Change I made from their feedback:** James tested the site and said the quiz would be easier to read with a different font and background color. So the quiz now uses a cleaner, larger font with darker text. Questions sit on a light yellow background so they stand out from the answers, and the blank in each fill-in-the-blank shows as a blue line instead of underscores. The answer buttons are bigger, with white backgrounds and darker borders.
+## What I decided vs. what AI built
+
+**I decided:** the problem and the evidence for it (my 71 test average and my 72 practice exam), what "fixed" means (80% on a practice test), that the tools should cover the final's modules, which tools to build and why, and the class material everything is checked against (my slides, the textbook, and my study sheet).
+
+**Claude built (using Claude Code connected to this repo):** all the code and the lesson content in `notes.js`, written from my slides and the textbook. It also redesigned the home page around my problem statement and tested everything in a browser.
